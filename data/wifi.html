@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ESP32 Wi-Fi Setup</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <h1>Wi-Fi Configuration</h1>
+    <form action="/wifisave" method="post">
+        <label for="ssid">SSID:</label>
+        <select id="ssid" name="ssid">
+            <!-- Options will be populated by JavaScript -->
+        </select><br><br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password"><br><br>
+        <input type="submit" value="Save">
+    </form>
+
+    <script>
+        window.addEventListener('load', function() {
+            fetch('/scan')
+                .then(response => response.json())
+                .then(data => {
+                    var select = document.getElementById('ssid');
+                    data.forEach(function(network) {
+                        var option = document.createElement('option');
+                        option.value = network.ssid;
+                        option.textContent = network.ssid;
+                        select.appendChild(option);
+                    });
+                });
+        });
+    </script>
+</body>
+</html>
